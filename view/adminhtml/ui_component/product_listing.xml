@@ -1,0 +1,47 @@
+<?xml version="1.0"?>
+<!--
+/**
+ * ============================================================
+ *  SMCstylus_AdminPreviewLink – Product Grid UI Component
+ * ============================================================
+ *
+ * Adds a "Preview" HTML column to the admin product listing grid.
+ * Must use bodyTmpl=ui/grid/cells/html so our HTML is not escaped
+ * and is not converted into a row action (Edit).
+ *
+ * @package   SMCstylus_AdminPreviewLink
+ * @category  UI Component
+ * @version   1.0.0
+ * @license   MIT
+ * @author    Mihai Calin Simion <simion.mihai.calin@gmail.com>
+ * @author    SMCstylus Dev Team <https://www.smcstylus.com/>
+ */
+-->
+<listing xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:noNamespaceSchemaLocation="urn:magento:module:Magento_Ui:etc/ui_configuration.xsd">
+
+    <columns name="product_columns">
+
+        <!-- ==================================================== -->
+        <!-- 🔎 Preview Column                                     -->
+        <!-- ==================================================== -->
+        <column name="smc_preview"
+                class="SMCstylus\AdminPreviewLink\Ui\Component\Listing\Columns\PreviewLink">
+            <settings>
+                <label translate="true">Preview</label>
+
+                <!-- Ensure HTML rendering and avoid row-action behavior -->
+                <bodyTmpl>ui/grid/cells/html</bodyTmpl>
+
+                <!-- No filter/sort for this virtual column -->
+                <sortable>false</sortable>
+                <filter>false</filter>
+
+                <!-- Keep column narrow -->
+                <resizeEnabled>true</resizeEnabled>
+                <draggable>true</draggable>
+            </settings>
+        </column>
+
+    </columns>
+</listing>

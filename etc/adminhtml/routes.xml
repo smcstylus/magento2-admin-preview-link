@@ -1,0 +1,25 @@
+<?xml version="1.0"?>
+<!--
+/**
+ * ============================================================
+ *  SMCstylus_AdminPreviewLink – Admin Routes
+ * ============================================================
+ *
+ * Defines the admin route for the module page.
+ *
+ * @package   SMCstylus_AdminPreviewLink
+ * @category  Routes
+ * @version   1.0.0
+ * @license   MIT
+ * @author    Mihai Calin Simion <simion.mihai.calin@gmail.com>
+ * @author    SMCstylus Dev Team <https://www.smcstylus.com/>
+ */
+-->
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:noNamespaceSchemaLocation="urn:magento:framework:App/etc/routes.xsd">
+    <router id="admin">
+        <route id="smcadminpreviewlink" frontName="smcadminpreviewlink">
+            <module name="SMCstylus_AdminPreviewLink"/>
+        </route>
+    </router>
+</config>

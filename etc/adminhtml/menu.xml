@@ -1,0 +1,61 @@
+<?xml version="1.0"?>
+<!--
+/**
+ * ============================================================
+ *   SMCstylus_AdminPreviewLink – Admin Menu Configuration
+ * ============================================================
+ *
+ * Integrates the Admin Preview Link module into the SMCstylus Tools
+ * menu (provided by SMCstylus_MainCore).
+ *
+ * Menu Structure:
+ *  • Admin Preview Link (non-clickable section)
+ *      └ About (clickable page with module documentation/info)
+ *
+ * @package   SMCstylus_AdminPreviewLink
+ * @category  Configuration
+ * @version   1.0.0
+ * @license   MIT
+ * @author    Mihai Calin Simion <simion.mihai.calin@gmail.com>
+ * @author    SMCstylus Dev Team <https://www.smcstylus.com/>
+ */
+-->
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:noNamespaceSchemaLocation="urn:magento:module:Magento_Backend:etc/menu.xsd">
+
+    <menu>
+
+        <!-- ==================================================== -->
+        <!-- 📂 Root Section: Admin Preview Link                  -->
+        <!-- ==================================================== -->
+        <add id="SMCstylus_AdminPreviewLink::section"
+             title="Admin Preview Link"
+             module="SMCstylus_AdminPreviewLink"
+             parent="SMCstylus_MainCore::root"
+             sortOrder="130"
+             resource="Magento_Backend::admin" />
+
+        <!-- ==================================================== -->
+        <!-- 📘 Help Page (clickable item)                        -->
+        <!-- ==================================================== -->
+        <add id="SMCstylus_AdminPreviewLink::help"
+             title="Help"
+             module="SMCstylus_AdminPreviewLink"
+             parent="SMCstylus_AdminPreviewLink::section"
+             action="smcadminpreviewlink/help/index"
+             sortOrder="130"
+             resource="SMCstylus_AdminPreviewLink::help" />
+
+        <!-- ==================================================== -->
+        <!-- 🧾 About Page (clickable item)                       -->
+        <!-- ==================================================== -->
+        <add id="SMCstylus_AdminPreviewLink::about"
+             title="About"
+             module="SMCstylus_AdminPreviewLink"
+             parent="SMCstylus_AdminPreviewLink::section"
+             action="smcadminpreviewlink/about/index"
+             sortOrder="131"
+             resource="SMCstylus_AdminPreviewLink::about" />
+
+    </menu>
+</config>

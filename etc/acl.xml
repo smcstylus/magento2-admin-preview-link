@@ -1,0 +1,48 @@
+<?xml version="1.0"?>
+<!--
+/**
+ * ============================================================
+ *  SMCstylus_AdminPreviewLink – ACL Configuration
+ * ============================================================
+ *
+ * Defines ACL resources for the Admin Preview Link module.
+ *
+ * Resources:
+ *  • SMCstylus_AdminPreviewLink::section (menu section container)
+ *  • SMCstylus_AdminPreviewLink::about   (about page)
+ *
+ * @package   SMCstylus_AdminPreviewLink
+ * @category  Configuration
+ * @version   1.0.0
+ * @license   MIT
+ * @author    Mihai Calin Simion <simion.mihai.calin@gmail.com>
+ * @author    SMCstylus Dev Team <https://www.smcstylus.com/>
+ */
+-->
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:noNamespaceSchemaLocation="urn:magento:framework:Acl/etc/acl.xsd">
+
+    <acl>
+        <resources>
+            <!-- Root inheritance from Magento Backend -->
+            <resource id="Magento_Backend::admin">
+
+                <!-- Base module ACL -->
+                 <resource id="SMCstylus_AdminPreviewLink::main"
+                          title="Admin Preview Link"
+                          sortOrder="130" />
+
+                <!-- Help page ACL -->
+                <resource id="SMCstylus_AdminPreviewLink::help"
+                              title="Help"
+                              sortOrder="131" />
+
+                <!-- About page ACL -->
+                <resource id="SMCstylus_AdminPreviewLink::about"
+                              title="About"
+                              sortOrder="132" />
+
+            </resource>
+        </resources>
+    </acl>
+</config>

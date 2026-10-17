@@ -1,0 +1,78 @@
+{
+    "name": "smcstylus/module-admin-preview-link",
+    "description": "SMCstylus Admin Preview Link (Magento 2) – Adds a 'Preview Page' link next to the Save button on product edit and a Preview column in the Magento product grid. Fully integrated with SMCstylus MainCore.",
+    "type": "magento2-module",
+    "version": "1.4.0",
+    "license": "MIT",
+    "require": {
+        "php": ">=8.1",
+        "ext-json": "*",
+        "magento/framework": "*",
+        "magento/module-backend": "*",
+        "magento/module-catalog": "*",
+        "smcstylus/module-main-core": ">=1.6.0"
+    },
+    "autoload": {
+        "files": [
+            "registration.php"
+        ],
+        "psr-4": {
+            "SMCstylus\\AdminPreviewLink\\": ""
+        }
+    },
+    "authors": [
+        {
+            "name": "Mihai Calin Simion",
+            "email": "simion.mihai.calin@gmail.com",
+            "homepage": "https://www.smcstylus.com/",
+            "role": "Lead Developer"
+        },
+        {
+            "name": "SMCstylus Dev Team",
+            "homepage": "https://www.smcstylus.com/",
+            "role": "Maintainer"
+        }
+    ],
+    "support": {
+        "issues": "https://www.smcstylus.com/support",
+        "source": "https://github.com/smcstylus/magento2-admin-preview-link"
+    },
+    "homepage": "https://www.smcstylus.com/",
+    "minimum-stability": "stable",
+    "prefer-stable": true,
+    "extra": {
+        "map": [
+            [
+                "*",
+                "SMCstylus/AdminPreviewLink"
+            ]
+        ],
+        "smcstylus": {
+            "release_date": "2026-10-17",
+            "urls": {
+                "repository": "https://github.com/smcstylus/magento2-admin-preview-link",
+                "docs": "https://smcstylus.com/docs/magento/modules/admin-preview-link",
+                "changelog": "https://smcstylus.com/changelog/magento/modules/admin-preview-link"
+            },
+            "magento": {
+                "min": "2.4.5",
+                "maxTested": "2.4.6-p15"
+            },
+            "php": {
+                "min": "8.1",
+                "maxTested": "8.3"
+            },
+            "requires": [
+                "SMCstylus_MainCore>=1.7.0"
+            ],
+            "keywords": [
+                "magento2",
+                "product grid",
+                "admin tool",
+                "preview link",
+                "catalog enhancement",
+                "smcstylus"
+            ]
+        }
+    }
+}

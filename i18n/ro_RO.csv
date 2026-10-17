@@ -1,0 +1,80 @@
+Where it shows up,Unde apare
+Product edit link,Link în pagina produsului
+"A ""Preview Page"" link appears next to Save, opening the live frontend URL for that product.",Lângă Save apare un link „Previzualizare pagină” care deschide adresa produsului din magazin.
+Grid column,Coloană în grid
+A Preview column in the product grid gives the same link without opening each product.,O coloană Previzualizare în gridul de produse dă același link fără să deschizi fiecare produs.
+How it resolves the URL,Cum alege adresa
+Store aware,Ține cont de store view
+The link follows the store view picked in the product page scope or the grid's Store View switcher.,Linkul urmează store view-ul ales în scope-ul paginii produsului sau în selectorul Store View al gridului.
+Real rewrite,Rewrite-ul real
+"Uses the product's actual URL rewrite when one exists, falling back to the canonical path otherwise.",Folosește rewrite-ul URL al produsului când există și calea canonică altfel.
+Only pages that exist,Doar pagini care există
+A variant opens on its parent with its options preselected; a product with no page gets the reason instead of a link that answers 404.,"O variantă se deschide pe produsul părinte, cu opțiunile ei preselectate; un produs fără pagină primește motivul în loc de un link care răspunde 404."
+Open the product grid,Deschide gridul de produse
+Nothing to configure first: the Preview column and the product edit link appear automatically.,Nu trebuie configurat nimic: coloana Previzualizare și linkul din pagina produsului apar automat.
+Open product grid,Deschide gridul de produse
+Pick a store view,Alege un store view
+"Use the grid's Store View switcher, or the Scope switcher on the product page, to choose which store's frontend URL you want.",Folosește selectorul Store View al gridului sau selectorul Scope din pagina produsului ca să alegi adresa cărui magazin o vrei.
+Click Preview,Apasă Previzualizare
+The link opens the exact frontend URL for that product and store.,"Linkul deschide exact adresa din magazin a produsului, pentru acel store."
+"The module adds the same idea in two places on the product admin, both wired from `Block/Adminhtml/JsConfig.php` and the `Ui/Component/Listing/Columns/PreviewLink.php` grid column.","Modulul adaugă aceeași idee în două locuri din adminul de produse, ambele legate din `Block/Adminhtml/JsConfig.php` și coloana de grid `Ui/Component/Listing/Columns/PreviewLink.php`."
+"**Product edit page** — a `Preview Page` button is inserted next to the Save button by `preview-button.js`. It only appears once the page URL contains an `/id/<number>/` segment, so it is not there yet on **Add New Product** before the first save.","**Pagina produsului** — `preview-button.js` pune un buton `Previzualizare pagină` lângă butonul Save. Apare doar când adresa paginii conține un segment `/id/<număr>/`, deci nu există încă la **Add New Product** înainte de prima salvare."
+"**Product grid** — a `Preview` column is added to the default listing through `product_listing.xml`. It renders a `Preview` link for every row the storefront shows, and the reason (in grey) for every row it does not.",**Gridul de produse** — `product_listing.xml` adaugă o coloană `Previzualizare` în listarea implicită. Ea arată un link `Previzualizare` pe fiecare rând pe care magazinul îl afișează și motivul (cu gri) pe fiecare rând pe care nu-l afișează.
+Nothing here needs enabling. Both the button and the column are added unconditionally; there is no settings page for this module.,Nu trebuie activat nimic. Butonul și coloana se adaugă mereu; modulul nu are pagină de setări.
+How the preview URL is built,Cum se construiește adresa
+"Both the grid column and the AJAX endpoint behind the button (`smcadminpreviewlink/preview/url`) build the URL the same way, entirely in PHP, without touching the product's own `getProductUrl()`.","Coloana din grid și endpoint-ul AJAX din spatele butonului (`smcadminpreviewlink/preview/url`) construiesc adresa la fel, integral în PHP, fără `getProductUrl()` al produsului."
+"Check the product the way the storefront product page does: assigned to the store's website, **Enable Product** on and **Visibility** other than Not Visible Individually, all read for that store view. If any check fails there is no link, only the reason, with one exception: a Not Visible Individually variant is previewed on its parent product, see below.","Verifică produsul cum o face pagina de produs din magazin: asignat website-ului store-ului, **Enable Product** pornit și **Visibility** diferit de Not Visible Individually, toate citite pentru acel store view. Dacă o verificare pică nu există link, doar motivul, cu o excepție: o variantă Not Visible Individually se previzualizează pe produsul părinte, vezi mai jos."
+"Load the target store with `StoreManagerInterface::getStore($storeId)` and take its base URL (`URL_TYPE_LINK`) — the storefront host, never the admin host.","Încarcă store-ul țintă cu `StoreManagerInterface::getStore($storeId)` și ia-i URL-ul de bază (`URL_TYPE_LINK`) — hostul magazinului, niciodată cel al adminului."
+"Look up the URL rewrites for that product and store where the entity type is `product` and the redirect type is `0` (a direct rewrite, not a redirect record).","Caută rewrite-urile URL pentru acel produs și store, cu tipul de entitate `product` și tipul de redirect `0` (un rewrite direct, nu o înregistrare de redirect)."
+"Prefer the product's own rewrite over one generated for a category path, so the preview opens `/product-name` rather than `/some-category/product-name`.","Preferă rewrite-ul propriu al produsului față de cel generat pentru o cale de categorie, ca previzualizarea să deschidă `/nume-produs`, nu `/o-categorie/nume-produs`."
+"If a shown product has no rewrite at all, fall back to `/catalog/product/view/id/<id>`. That address works, but it is not the one customers see.","Dacă un produs afișat nu are deloc rewrite, se folosește `/catalog/product/view/id/<id>`. Adresa funcționează, dar nu e cea pe care o văd clienții."
+"If another store view answers on the same base URL, add `___store=<code>` to the address. Without it the storefront has no way to tell which of the two you meant and renders the wrong one.","Dacă alt store view răspunde pe același URL de bază, adaugă `___store=<cod>` la adresă. Fără el magazinul nu are cum să știe pe care dintre cele două l-ai vrut și îl afișează pe cel greșit."
+"The product's own URL model is deliberately not used: in the admin area it resolves through the admin `UrlFactory`, which would prepend the admin front name and secret key even under store emulation. Building the URL from the store's base URL and the rewrite table sidesteps that.","Modelul URL al produsului nu e folosit intenționat: în admin trece prin `UrlFactory` de admin, care ar pune în față front name-ul adminului și cheia secretă chiar și cu emularea store-ului. Construirea adresei din URL-ul de bază al store-ului și tabela de rewrite-uri ocolește asta."
+Store view resolution,Alegerea store view-ului
+The Preview Page button,Butonul Previzualizare pagină
+"On every click the button reads the store view from the edit page address (`/store/<id>/`), which is what the Scope switcher at the top of the page changes. With no store in the address (Default Values) it previews All Store Views.","La fiecare click butonul citește store view-ul din adresa paginii de editare (`/store/<id>/`), adică ce schimbă selectorul Scope din capul paginii. Fără store în adresă (Default Values) previzualizează All Store Views."
+The grid Preview column,Coloana Previzualizare din grid
+The column follows the grid's own **Store View** switcher. With **All Store Views** it previews All Store Views.,Coloana urmează selectorul **Store View** al gridului. Cu **All Store Views** previzualizează All Store Views.
+All Store Views,All Store Views
+"The default store view is tried first; if the storefront does not show the product there, the first other store view that does show it is used. Only when no store view shows it do you get the reason, taken from the default store view.","Se încearcă întâi store view-ul implicit; dacă magazinul nu afișează produsul acolo, se folosește primul alt store view care îl afișează. Doar când niciun store view nu-l afișează primești motivul, luat de la store view-ul implicit."
+Products the storefront does not show,Produse pe care magazinul nu le afișează
+"The storefront answers 404 for a product that is not in the store's website, is disabled, or is Not Visible Individually in that store view. The module does not build a link for those; it says which of the three applies.","Magazinul răspunde 404 pentru un produs care nu e în website-ul store-ului, e dezactivat sau e Not Visible Individually în acel store view. Modulul nu construiește link pentru ele; spune care dintre cele trei se aplică."
+"A Not Visible Individually product that belongs to a configurable, grouped or bundle product is the exception: when the storefront shows that parent in the same store view, the preview opens the parent's page. For a configurable parent the address ends in `#<attribute_id>=<option_id>`, so the storefront preselects this variant's options. In the grid such a link reads `Preview (parent)`.","Excepția e un produs Not Visible Individually care aparține unui produs configurabil, grupat sau bundle: când magazinul afișează acel părinte în același store view, previzualizarea deschide pagina părintelui. Pentru un părinte configurabil adresa se termină cu `#<attribute_id>=<option_id>`, ca magazinul să preselecteze opțiunile acestei variante. În grid un astfel de link apare ca `Previzualizare (părinte)`."
+**Button:** an alert shows the reason; no page is opened.,**Buton:** o alertă arată motivul; nu se deschide nicio pagină.
+**Grid column:** the cell shows the reason in grey instead of a link.,**Coloana din grid:** celula arată motivul cu gri în loc de link.
+Visibility and status are store view attributes: a product can be visible in one store view and Not Visible Individually in another. Pick the store view you want to check.,Visibility și status sunt atribute de store view: un produs poate fi vizibil într-un store view și Not Visible Individually în altul. Alege store view-ul pe care vrei să-l verifici.
+Troubleshooting,Depanare
+Symptom,Simptom
+Cause and fix,Cauză și rezolvare
+No `Preview Page` button on the product edit page,Nu există butonul `Previzualizare pagină` în pagina produsului
+The URL has no `/id/<number>/` segment yet. This happens on **Add New Product** before the first save; save the product once and reload the edit page.,Adresa nu are încă segmentul `/id/<număr>/`. Se întâmplă la **Add New Product** înainte de prima salvare; salvează produsul o dată și reîncarcă pagina de editare.
+The Preview column shows a grey reason instead of a link,Coloana Previzualizare arată un motiv gri în loc de link
+"The storefront would answer 404 for that product in that store view. Enable the product, set its Visibility, or assign it to the website, then reload the grid.","Magazinul ar răspunde 404 pentru acel produs în acel store view. Activează produsul, setează-i Visibility sau asignează-l website-ului, apoi reîncarcă gridul."
+The button shows an alert instead of opening the page,Butonul arată o alertă în loc să deschidă pagina
+"Same cause as above: the alert names it. An HTTP error in the alert means the request itself failed (expired session, missing permission).","Aceeași cauză ca mai sus: alerta o numește. O eroare HTTP în alertă înseamnă că cererea însăși a eșuat (sesiune expirată, permisiune lipsă)."
+The request to `smcadminpreviewlink/preview/url` is forbidden,Cererea către `smcadminpreviewlink/preview/url` e refuzată
+"The endpoint uses the **Catalog > Inventory > Products** ACL resource, like the product edit page itself. Grant it to the admin role.","Endpoint-ul folosește resursa ACL **Catalog > Inventory > Products**, ca pagina de editare a produsului. Acord-o rolului de admin."
+The grid shows `Preview (parent)`,Gridul arată `Previzualizare (părinte)`
+"The product is Not Visible Individually, so the link opens its parent product with this variant preselected. The variant has no page of its own.","Produsul e Not Visible Individually, așa că linkul deschide produsul părinte cu această variantă preselectată. Varianta nu are pagină proprie."
+The link shows `/catalog/product/view/id/...` instead of a readable address,Linkul arată `/catalog/product/view/id/...` în loc de o adresă lizibilă
+"The product is shown, but that store view has no URL rewrite for it. Reindex **Product URL Rewrites**, or save the product in that store view.","Produsul e afișat, dar acel store view nu are rewrite URL pentru el. Reindexează **Product URL Rewrites** sau salvează produsul în acel store view."
+The preview opens the wrong language,Previzualizarea deschide limba greșită
+"Two store views share one base URL. The module appends `___store=<code>` for exactly this case, so if the address carries no such parameter the store views have distinct domains and the wrong one was selected in the admin.","Două store view-uri au același URL de bază. Modulul adaugă `___store=<cod>` exact pentru cazul ăsta, deci dacă adresa nu are parametrul, store view-urile au domenii diferite și în admin a fost ales cel greșit."
+SMCstylus Preview Link - About,SMCstylus Preview Link - Despre
+SMCstylus Preview Link - Help,SMCstylus Preview Link - Ajutor
+Missing or invalid product ID.,ID de produs lipsă sau invalid.
+Error generating preview URL.,Eroare la generarea adresei de previzualizare.
+The storefront does not show this product: %1.,Magazinul nu afișează acest produs: %1.
+"No URL rewrite exists for this product in this store view, so the direct catalog path is used. Reindex ""Product URL Rewrites"" if the product should have a search engine friendly address.","Pentru acest produs nu există rewrite URL în acest store view, așa că se folosește calea directă din catalog. Reindexează „Product URL Rewrites” dacă produsul ar trebui să aibă o adresă prietenoasă."
+No store view is set up.,Nu există niciun store view configurat.
+Not in this store view's website,Nu e în website-ul acestui store view
+Disabled in this store view,Dezactivat în acest store view
+Not visible individually in this store view,Nevizibil individual în acest store view
+Preview (parent),Previzualizare (părinte)
+Preview,Previzualizare
+Preview Page,Previzualizare pagină
+Preview unavailable.,Previzualizare indisponibilă.
+Preview request failed (HTTP %1).,Cererea de previzualizare a eșuat (HTTP %1).
+Admin Preview Link,Admin Preview Link
+Help,Ajutor
+About,Despre

@@ -1,0 +1,32 @@
+<?xml version="1.0"?>
+<!--
+/**
+ * ============================================================
+ *  SMCstylus_AdminPreviewLink – Product Edit Injection
+ * ============================================================
+ *
+ * Injects the preview endpoint URL + form_key and loads the JS that adds
+ * "Preview Page" next to the Save button.
+ *
+ * @package   SMCstylus_AdminPreviewLink
+ * @category  Layout
+ * @version   1.0.0
+ * @license   MIT
+ * @author    Mihai Calin Simion <simion.mihai.calin@gmail.com>
+ * @author    SMCstylus Dev Team <https://www.smcstylus.com/>
+ */
+-->
+<page xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+      xsi:noNamespaceSchemaLocation="urn:magento:framework:View/Layout/etc/page_configuration.xsd">
+    <body>
+        <referenceContainer name="after.body.start">
+            <block class="SMCstylus\AdminPreviewLink\Block\Adminhtml\JsConfig"
+                   name="smc_adminpreviewlink_js_config"
+                   template="SMCstylus_AdminPreviewLink::js_config.phtml"/>
+        </referenceContainer>
+    </body>
+
+    <head>
+        <script src="SMCstylus_AdminPreviewLink::js/preview-button.js"/>
+    </head>
+</page>

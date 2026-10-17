@@ -1,0 +1,24 @@
+<?xml version="1.0"?>
+<!--
+/**
+ * ============================================================
+ *  SMCstylus_AdminPreviewLink – Admin Default Assets
+ * ============================================================
+ *
+ * Loads the CSS for the product grid Preview column.
+ *
+ * @package   SMCstylus_AdminPreviewLink
+ * @category  Layout
+ * @version   1.0.0
+ * @license   MIT
+ * @author    Mihai Calin Simion <simion.mihai.calin@gmail.com>
+ * @author    SMCstylus Dev Team <https://www.smcstylus.com/>
+ */
+-->
+<page xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+      xsi:noNamespaceSchemaLocation="urn:magento:framework:View/Layout/etc/page_configuration.xsd">
+    <head>
+        <css src="SMCstylus_AdminPreviewLink::css/admin-preview-link.css"/>
+    </head>
+
+</page>

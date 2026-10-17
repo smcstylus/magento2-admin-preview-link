@@ -1,0 +1,80 @@
+Where it shows up,Dove compare
+Product edit link,Link nella pagina prodotto
+"A ""Preview Page"" link appears next to Save, opening the live frontend URL for that product.","Accanto a Save compare un link ""Anteprima pagina"" che apre l'indirizzo del prodotto nel negozio."
+Grid column,Colonna della griglia
+A Preview column in the product grid gives the same link without opening each product.,Una colonna Anteprima nella griglia prodotti offre lo stesso link senza aprire ogni prodotto.
+How it resolves the URL,Come viene scelto l'indirizzo
+Store aware,Attento alla store view
+The link follows the store view picked in the product page scope or the grid's Store View switcher.,Il link segue la store view scelta nell'ambito della pagina prodotto o nel selettore Store View della griglia.
+Real rewrite,Rewrite reale
+"Uses the product's actual URL rewrite when one exists, falling back to the canonical path otherwise.","Usa il rewrite URL del prodotto quando esiste, altrimenti il percorso canonico."
+Only pages that exist,Solo pagine che esistono
+A variant opens on its parent with its options preselected; a product with no page gets the reason instead of a link that answers 404.,Una variante si apre sul prodotto padre con le sue opzioni preselezionate; un prodotto senza pagina riceve il motivo invece di un link che risponde 404.
+Open the product grid,Apri la griglia prodotti
+Nothing to configure first: the Preview column and the product edit link appear automatically.,Niente da configurare: la colonna Anteprima e il link nella pagina prodotto compaiono automaticamente.
+Open product grid,Apri la griglia prodotti
+Pick a store view,Scegli una store view
+"Use the grid's Store View switcher, or the Scope switcher on the product page, to choose which store's frontend URL you want.","Usa il selettore Store View della griglia, o il selettore Scope nella pagina prodotto, per scegliere l'indirizzo di quale negozio vuoi."
+Click Preview,Fai clic su Anteprima
+The link opens the exact frontend URL for that product and store.,"Il link apre l'indirizzo esatto del prodotto nel negozio, per quello store."
+"The module adds the same idea in two places on the product admin, both wired from `Block/Adminhtml/JsConfig.php` and the `Ui/Component/Listing/Columns/PreviewLink.php` grid column.","Il modulo aggiunge la stessa idea in due punti dell'admin prodotti, collegati da `Block/Adminhtml/JsConfig.php` e dalla colonna di griglia `Ui/Component/Listing/Columns/PreviewLink.php`."
+"**Product edit page** — a `Preview Page` button is inserted next to the Save button by `preview-button.js`. It only appears once the page URL contains an `/id/<number>/` segment, so it is not there yet on **Add New Product** before the first save.","**Pagina prodotto** — `preview-button.js` inserisce un pulsante `Anteprima pagina` accanto al pulsante Save. Compare solo quando l'indirizzo della pagina contiene un segmento `/id/<numero>/`, quindi non ancora su **Add New Product** prima del primo salvataggio."
+"**Product grid** — a `Preview` column is added to the default listing through `product_listing.xml`. It renders a `Preview` link for every row the storefront shows, and the reason (in grey) for every row it does not.",**Griglia prodotti** — `product_listing.xml` aggiunge una colonna `Anteprima` all'elenco predefinito. Mostra un link `Anteprima` per ogni riga che il negozio visualizza e il motivo (in grigio) per ogni riga che non visualizza.
+Nothing here needs enabling. Both the button and the column are added unconditionally; there is no settings page for this module.,Non serve attivare nulla. Il pulsante e la colonna vengono sempre aggiunti; il modulo non ha una pagina di impostazioni.
+How the preview URL is built,Come viene costruito l'indirizzo
+"Both the grid column and the AJAX endpoint behind the button (`smcadminpreviewlink/preview/url`) build the URL the same way, entirely in PHP, without touching the product's own `getProductUrl()`.","La colonna della griglia e l'endpoint AJAX dietro il pulsante (`smcadminpreviewlink/preview/url`) costruiscono l'indirizzo allo stesso modo, interamente in PHP, senza il `getProductUrl()` del prodotto."
+"Check the product the way the storefront product page does: assigned to the store's website, **Enable Product** on and **Visibility** other than Not Visible Individually, all read for that store view. If any check fails there is no link, only the reason, with one exception: a Not Visible Individually variant is previewed on its parent product, see below.","Controlla il prodotto come fa la pagina prodotto del negozio: assegnato al sito web dello store, **Enable Product** attivo e **Visibility** diversa da Not Visible Individually, tutto letto per quella store view. Se un controllo fallisce non c'è link, solo il motivo, con un'eccezione: una variante Not Visible Individually viene mostrata sul prodotto padre, vedi sotto."
+"Load the target store with `StoreManagerInterface::getStore($storeId)` and take its base URL (`URL_TYPE_LINK`) — the storefront host, never the admin host.","Carica lo store di destinazione con `StoreManagerInterface::getStore($storeId)` e ne prende l'URL di base (`URL_TYPE_LINK`) — l'host del negozio, mai quello dell'admin."
+"Look up the URL rewrites for that product and store where the entity type is `product` and the redirect type is `0` (a direct rewrite, not a redirect record).","Cerca i rewrite URL di quel prodotto e store con tipo di entità `product` e tipo di reindirizzamento `0` (un rewrite diretto, non un reindirizzamento)."
+"Prefer the product's own rewrite over one generated for a category path, so the preview opens `/product-name` rather than `/some-category/product-name`.","Preferisce il rewrite proprio del prodotto a quello generato per un percorso di categoria, così l'anteprima apre `/nome-prodotto` invece di `/una-categoria/nome-prodotto`."
+"If a shown product has no rewrite at all, fall back to `/catalog/product/view/id/<id>`. That address works, but it is not the one customers see.","Se un prodotto visualizzato non ha alcun rewrite, si usa `/catalog/product/view/id/<id>`. L'indirizzo funziona, ma non è quello che vedono i clienti."
+"If another store view answers on the same base URL, add `___store=<code>` to the address. Without it the storefront has no way to tell which of the two you meant and renders the wrong one.","Se un'altra store view risponde sullo stesso URL di base, aggiunge `___store=<codice>` all'indirizzo. Senza, il negozio non può sapere quale delle due intendevi e mostra quella sbagliata."
+"The product's own URL model is deliberately not used: in the admin area it resolves through the admin `UrlFactory`, which would prepend the admin front name and secret key even under store emulation. Building the URL from the store's base URL and the rewrite table sidesteps that.","Il modello URL del prodotto non viene usato di proposito: nell'admin passa per l'`UrlFactory` dell'admin, che anteporrebbe il front name dell'admin e la chiave segreta anche con l'emulazione dello store. Costruire l'indirizzo dall'URL di base dello store e dalla tabella dei rewrite lo evita."
+Store view resolution,Scelta della store view
+The Preview Page button,Il pulsante Anteprima pagina
+"On every click the button reads the store view from the edit page address (`/store/<id>/`), which is what the Scope switcher at the top of the page changes. With no store in the address (Default Values) it previews All Store Views.","A ogni clic il pulsante legge la store view dall'indirizzo della pagina di modifica (`/store/<id>/`), cioè ciò che cambia il selettore Scope in cima alla pagina. Senza store nell'indirizzo (Default Values) mostra All Store Views."
+The grid Preview column,La colonna Anteprima della griglia
+The column follows the grid's own **Store View** switcher. With **All Store Views** it previews All Store Views.,La colonna segue il selettore **Store View** della griglia. Con **All Store Views** mostra All Store Views.
+All Store Views,All Store Views
+"The default store view is tried first; if the storefront does not show the product there, the first other store view that does show it is used. Only when no store view shows it do you get the reason, taken from the default store view.","Si prova prima la store view predefinita; se il negozio non vi mostra il prodotto, si usa la prima altra store view che lo mostra. Solo quando nessuna store view lo mostra ricevi il motivo, quello della store view predefinita."
+Products the storefront does not show,Prodotti che il negozio non mostra
+"The storefront answers 404 for a product that is not in the store's website, is disabled, or is Not Visible Individually in that store view. The module does not build a link for those; it says which of the three applies.","Il negozio risponde 404 per un prodotto che non è nel sito web dello store, è disattivato o è Not Visible Individually in quella store view. Il modulo non costruisce un link per questi; dice quale dei tre casi si applica."
+"A Not Visible Individually product that belongs to a configurable, grouped or bundle product is the exception: when the storefront shows that parent in the same store view, the preview opens the parent's page. For a configurable parent the address ends in `#<attribute_id>=<option_id>`, so the storefront preselects this variant's options. In the grid such a link reads `Preview (parent)`.","L'eccezione è un prodotto Not Visible Individually che appartiene a un prodotto configurabile, raggruppato o bundle: quando il negozio mostra quel padre nella stessa store view, l'anteprima apre la pagina del padre. Per un padre configurabile l'indirizzo termina con `#<attribute_id>=<option_id>`, così il negozio preseleziona le opzioni di questa variante. Nella griglia un link così si legge `Anteprima (padre)`."
+**Button:** an alert shows the reason; no page is opened.,**Pulsante:** un avviso mostra il motivo; non si apre nessuna pagina.
+**Grid column:** the cell shows the reason in grey instead of a link.,**Colonna della griglia:** la cella mostra il motivo in grigio invece di un link.
+Visibility and status are store view attributes: a product can be visible in one store view and Not Visible Individually in another. Pick the store view you want to check.,Visibility e status sono attributi di store view: un prodotto può essere visibile in una store view e Not Visible Individually in un'altra. Scegli la store view che vuoi controllare.
+Troubleshooting,Risoluzione dei problemi
+Symptom,Sintomo
+Cause and fix,Causa e soluzione
+No `Preview Page` button on the product edit page,Nessun pulsante `Anteprima pagina` nella pagina prodotto
+The URL has no `/id/<number>/` segment yet. This happens on **Add New Product** before the first save; save the product once and reload the edit page.,L'indirizzo non ha ancora il segmento `/id/<numero>/`. Succede su **Add New Product** prima del primo salvataggio; salva il prodotto una volta e ricarica la pagina di modifica.
+The Preview column shows a grey reason instead of a link,La colonna Anteprima mostra un motivo grigio invece di un link
+"The storefront would answer 404 for that product in that store view. Enable the product, set its Visibility, or assign it to the website, then reload the grid.","Il negozio risponderebbe 404 per quel prodotto in quella store view. Attiva il prodotto, imposta la sua Visibility o assegnalo al sito web, poi ricarica la griglia."
+The button shows an alert instead of opening the page,Il pulsante mostra un avviso invece di aprire la pagina
+"Same cause as above: the alert names it. An HTTP error in the alert means the request itself failed (expired session, missing permission).","Stessa causa di sopra: l'avviso la indica. Un errore HTTP nell'avviso significa che la richiesta stessa è fallita (sessione scaduta, permesso mancante)."
+The request to `smcadminpreviewlink/preview/url` is forbidden,La richiesta a `smcadminpreviewlink/preview/url` è negata
+"The endpoint uses the **Catalog > Inventory > Products** ACL resource, like the product edit page itself. Grant it to the admin role.","L'endpoint usa la risorsa ACL **Catalog > Inventory > Products**, come la pagina di modifica del prodotto. Concedila al ruolo admin."
+The grid shows `Preview (parent)`,La griglia mostra `Anteprima (padre)`
+"The product is Not Visible Individually, so the link opens its parent product with this variant preselected. The variant has no page of its own.","Il prodotto è Not Visible Individually, quindi il link apre il prodotto padre con questa variante preselezionata. La variante non ha una pagina propria."
+The link shows `/catalog/product/view/id/...` instead of a readable address,Il link mostra `/catalog/product/view/id/...` invece di un indirizzo leggibile
+"The product is shown, but that store view has no URL rewrite for it. Reindex **Product URL Rewrites**, or save the product in that store view.","Il prodotto è visualizzato, ma quella store view non ha un rewrite URL per esso. Reindicizza **Product URL Rewrites** o salva il prodotto in quella store view."
+The preview opens the wrong language,L'anteprima apre la lingua sbagliata
+"Two store views share one base URL. The module appends `___store=<code>` for exactly this case, so if the address carries no such parameter the store views have distinct domains and the wrong one was selected in the admin.","Due store view condividono lo stesso URL di base. Il modulo aggiunge `___store=<codice>` proprio per questo caso; se l'indirizzo non ha il parametro, le store view hanno domini diversi e nell'admin è stata scelta quella sbagliata."
+SMCstylus Preview Link - About,SMCstylus Preview Link - Informazioni
+SMCstylus Preview Link - Help,SMCstylus Preview Link - Guida
+Missing or invalid product ID.,ID prodotto mancante o non valido.
+Error generating preview URL.,Errore nella generazione dell'indirizzo di anteprima.
+The storefront does not show this product: %1.,Il negozio non mostra questo prodotto: %1.
+"No URL rewrite exists for this product in this store view, so the direct catalog path is used. Reindex ""Product URL Rewrites"" if the product should have a search engine friendly address.","Per questo prodotto non esiste un rewrite URL in questa store view, quindi si usa il percorso diretto del catalogo. Reindicizza ""Product URL Rewrites"" se il prodotto deve avere un indirizzo leggibile."
+No store view is set up.,Nessuna store view configurata.
+Not in this store view's website,Non è nel sito web di questa store view
+Disabled in this store view,Disattivato in questa store view
+Not visible individually in this store view,Non visibile singolarmente in questa store view
+Preview (parent),Anteprima (padre)
+Preview,Anteprima
+Preview Page,Anteprima pagina
+Preview unavailable.,Anteprima non disponibile.
+Preview request failed (HTTP %1).,La richiesta di anteprima non è riuscita (HTTP %1).
+Admin Preview Link,Admin Preview Link
+Help,Guida
+About,Informazioni
