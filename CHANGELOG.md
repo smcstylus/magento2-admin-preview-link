@@ -1,5 +1,11 @@
 # Changelog
 
+## [1.4.3] - 2026-10-19
+
+### Changed
+
+- The documentation and support links in `composer.json`, the README and the module catalogue point at the GitHub repository: its README and its issues.
+
 ## [1.4.2] - 2026-10-19
 
 ### Changed

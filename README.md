@@ -14,7 +14,7 @@
 [![License: MIT](https://img.shields.io/badge/License-MIT-2ea44f)](LICENSE)
 [![Languages](https://img.shields.io/badge/i18n-en%20·%20ro%20·%20fr%20·%20de%20·%20it-0a7bbb)](#highlights)
 
-[Highlights](#highlights) · [How the link is built](#how-the-link-is-built) · [Screenshots](#screenshots) · [Install](#install) · [Documentation](https://smcstylus.com/docs/magento/modules/admin-preview-link)
+[Highlights](#highlights) · [How the link is built](#how-the-link-is-built) · [Screenshots](#screenshots) · [Install](#install) · [Documentation](https://github.com/smcstylus/magento2-admin-preview-link#readme)
 
 <br>
 
@@ -128,7 +128,7 @@ column need no settings.
 ## Links
 
 - [Repository](https://github.com/smcstylus/magento2-admin-preview-link)
-- [Documentation](https://smcstylus.com/docs/magento/modules/admin-preview-link)
+- [Documentation](https://github.com/smcstylus/magento2-admin-preview-link#readme)
 - [Changelog](https://github.com/smcstylus/magento2-admin-preview-link/blob/main/CHANGELOG.md)
 
 ## License
