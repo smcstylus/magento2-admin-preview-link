@@ -1,28 +1,23 @@
 <?php
-declare(strict_types=1);
-
 /**
- * ============================================================
- *  SMCstylus_AdminPreviewLink – Preview URL Controller
- * ============================================================
+ * SMCstylus_AdminPreviewLink – Preview URL Controller.
  *
  * Returns the storefront URL of a product in a store view, for the
  * Preview Page button on the product edit page.
  *
- * Security:
  *  • Admin-only, gated by the product catalog ACL resource
  *  • Returns JSON response
  *
  * Logging:
  *  • Failures go through SMCstylus MainCore LoggerManager
  *
- * @package   SMCstylus_AdminPreviewLink
- * @category  Controller
- * @version   1.4.0
- * @license   MIT
- * @author    Mihai Calin Simion <simion.mihai.calin@gmail.com>
- * @author    SMCstylus Dev Team <https://www.smcstylus.com/>
+ * @author    Mihai Calin Simion <simion.mihai.calin@gmail.com> | https://smcstylus.com
+ * @copyright Copyright (c) 2026 Mihai Calin Simion
+ * @license   MIT, see the LICENSE file
+ * @link      https://github.com/smcstylus/magento2-admin-preview-link
  */
+
+declare(strict_types=1);
 
 namespace SMCstylus\AdminPreviewLink\Controller\Adminhtml\Preview;
 

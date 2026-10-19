@@ -1,10 +1,6 @@
 <?php
-declare(strict_types=1);
-
 /**
- * ============================================================
- *  SMCstylus_AdminPreviewLink – Frontend URL for a product
- * ============================================================
+ * SMCstylus_AdminPreviewLink – Frontend URL for a product.
  *
  * One place that turns a product and a store view into the address a
  * shopper would use. Both the grid column and the preview button ask
@@ -40,13 +36,13 @@ declare(strict_types=1);
  * The product URL model is deliberately not used: in the admin area it
  * builds admin URLs, secret key and all, even under store emulation.
  *
- * @package   SMCstylus_AdminPreviewLink
- * @category  Model
- * @version   1.4.0
- * @license   MIT
- * @author    Mihai Calin Simion <simion.mihai.calin@gmail.com>
- * @author    SMCstylus Dev Team <https://www.smcstylus.com/>
+ * @author    Mihai Calin Simion <simion.mihai.calin@gmail.com> | https://smcstylus.com
+ * @copyright Copyright (c) 2026 Mihai Calin Simion
+ * @license   MIT, see the LICENSE file
+ * @link      https://github.com/smcstylus/magento2-admin-preview-link
  */
+
+declare(strict_types=1);
 
 namespace SMCstylus\AdminPreviewLink\Model;
 

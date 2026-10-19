@@ -1,23 +1,19 @@
 <?php
-declare(strict_types=1);
-
 /**
- * ============================================================
- *  SMCstylus_AdminPreviewLink – About Controller
- * ============================================================
+ * SMCstylus_AdminPreviewLink – About Controller.
  *
  * Displays a simple About page for the module under:
  * SMCstylus Tools > Admin Preview Link > About
  *
  * Logs via SMCstylus MainCore LoggerManager.
  *
- * @package   SMCstylus_AdminPreviewLink
- * @category  Controller
- * @version   1.0.0
- * @license   MIT
- * @author    Mihai Calin Simion <simion.mihai.calin@gmail.com>
- * @author    SMCstylus Dev Team <https://www.smcstylus.com/>
+ * @author    Mihai Calin Simion <simion.mihai.calin@gmail.com> | https://smcstylus.com
+ * @copyright Copyright (c) 2026 Mihai Calin Simion
+ * @license   MIT, see the LICENSE file
+ * @link      https://github.com/smcstylus/magento2-admin-preview-link
  */
+
+declare(strict_types=1);
 
 namespace SMCstylus\AdminPreviewLink\Controller\Adminhtml\About;
 

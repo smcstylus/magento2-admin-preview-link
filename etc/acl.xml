@@ -1,9 +1,7 @@
 <?xml version="1.0"?>
 <!--
 /**
- * ============================================================
- *  SMCstylus_AdminPreviewLink – ACL Configuration
- * ============================================================
+ * SMCstylus_AdminPreviewLink – ACL Configuration.
  *
  * Defines ACL resources for the Admin Preview Link module.
  *
@@ -11,12 +9,10 @@
  *  • SMCstylus_AdminPreviewLink::section (menu section container)
  *  • SMCstylus_AdminPreviewLink::about   (about page)
  *
- * @package   SMCstylus_AdminPreviewLink
- * @category  Configuration
- * @version   1.0.0
- * @license   MIT
- * @author    Mihai Calin Simion <simion.mihai.calin@gmail.com>
- * @author    SMCstylus Dev Team <https://www.smcstylus.com/>
+ * @author    Mihai Calin Simion <simion.mihai.calin@gmail.com> | https://smcstylus.com
+ * @copyright Copyright (c) 2026 Mihai Calin Simion
+ * @license   MIT, see the LICENSE file
+ * @link      https://github.com/smcstylus/magento2-admin-preview-link
  */
 -->
 <config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"

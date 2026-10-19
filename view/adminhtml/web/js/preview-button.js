@@ -1,7 +1,5 @@
 /**
- * ============================================================
- *  SMCstylus_AdminPreviewLink – Product Edit Preview Button
- * ============================================================
+ * SMCstylus_AdminPreviewLink – Product Edit Preview Button.
  *
  * Store-aware preview:
  *  • Button is inserted once, before the Save split button.
@@ -15,12 +13,10 @@
  *  • window.SMC_ADMIN_PREVIEW_LINK.PREVIEW_AJAX_URL (includes admin frontName + secret key)
  *  • window.SMC_ADMIN_PREVIEW_LINK.FORM_KEY
  *
- * @package   SMCstylus_AdminPreviewLink
- * @category  Admin JS
- * @version   1.3.0
- * @license   MIT
- * @author    Mihai Calin Simion <simion.mihai.calin@gmail.com>
- * @author    SMCstylus Dev Team <https://www.smcstylus.com/>
+ * @author    Mihai Calin Simion <simion.mihai.calin@gmail.com> | https://smcstylus.com
+ * @copyright Copyright (c) 2026 Mihai Calin Simion
+ * @license   MIT, see the LICENSE file
+ * @link      https://github.com/smcstylus/magento2-admin-preview-link
  */
 
 require(['jquery', 'Magento_Ui/js/modal/alert', 'mage/translate'], function ($, alert) {

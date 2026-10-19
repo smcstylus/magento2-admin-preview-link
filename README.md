@@ -129,8 +129,8 @@ column need no settings.
 
 - [Repository](https://github.com/smcstylus/magento2-admin-preview-link)
 - [Documentation](https://smcstylus.com/docs/magento/modules/admin-preview-link)
-- [Changelog](https://smcstylus.com/changelog/magento/modules/admin-preview-link)
+- [Changelog](https://github.com/smcstylus/magento2-admin-preview-link/blob/main/CHANGELOG.md)
 
 ## License
 
-[MIT](LICENSE) © Mihai Calin Simion · [SMCstylus](https://smcstylus.com)
+[MIT](LICENSE) © Mihai Calin Simion · [simion.mihai.calin@gmail.com](mailto:simion.mihai.calin@gmail.com) · [smcstylus.com](https://smcstylus.com) · [github.com/smcstylus](https://github.com/smcstylus)

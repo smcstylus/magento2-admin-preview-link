@@ -1,10 +1,6 @@
 <?php
-declare(strict_types=1);
-
 /**
- * ============================================================
- *  SMCstylus_AdminPreviewLink – PreviewLink UI Column
- * ============================================================
+ * SMCstylus_AdminPreviewLink – PreviewLink UI Column.
  *
  * Adds a "Preview" link column to the admin product grid.
  *
@@ -13,13 +9,13 @@ declare(strict_types=1);
  * would not show gets the reason instead of a link; a variant that is
  * Not Visible Individually links to its parent's page.
  *
- * @package   SMCstylus_AdminPreviewLink
- * @category  Ui\Component\Listing\Columns
- * @version   1.4.0
- * @license   MIT
- * @author    Mihai Calin Simion <simion.mihai.calin@gmail.com>
- * @author    SMCstylus Dev Team <https://www.smcstylus.com/>
+ * @author    Mihai Calin Simion <simion.mihai.calin@gmail.com> | https://smcstylus.com
+ * @copyright Copyright (c) 2026 Mihai Calin Simion
+ * @license   MIT, see the LICENSE file
+ * @link      https://github.com/smcstylus/magento2-admin-preview-link
  */
+
+declare(strict_types=1);
 
 namespace SMCstylus\AdminPreviewLink\Ui\Component\Listing\Columns;
 

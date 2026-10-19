@@ -1,21 +1,17 @@
 <?php
-declare(strict_types=1);
-
 /**
- * ============================================================
- *  SMCstylus_AdminPreviewLink – Admin JS Config Block
- * ============================================================
+ * SMCstylus_AdminPreviewLink – Admin JS Config Block.
  *
  * Injects the fully-qualified preview endpoint (admin frontName and
  * secret key included) plus the form_key for the product edit button.
  *
- * @package   SMCstylus_AdminPreviewLink
- * @category  Block
- * @version   1.0.0
- * @license   MIT
- * @author    Mihai Calin Simion <simion.mihai.calin@gmail.com>
- * @author    SMCstylus Dev Team <https://www.smcstylus.com/>
+ * @author    Mihai Calin Simion <simion.mihai.calin@gmail.com> | https://smcstylus.com
+ * @copyright Copyright (c) 2026 Mihai Calin Simion
+ * @license   MIT, see the LICENSE file
+ * @link      https://github.com/smcstylus/magento2-admin-preview-link
  */
+
+declare(strict_types=1);
 
 namespace SMCstylus\AdminPreviewLink\Block\Adminhtml;
 

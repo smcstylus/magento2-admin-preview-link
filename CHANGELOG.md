@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.4.2] - 2026-10-19
+
+### Changed
+
+- File headers give the author with email, website and the module's GitHub repository, in one format; the per-file `@version` tags, which no longer matched the module version, and the repeated feature lists are gone.
+- The changelog, issues and home page links in `composer.json`, the README and the module catalogue point at the GitHub repository.
+
 ## [1.4.1] - 2026-10-19
 
 ### Fixed

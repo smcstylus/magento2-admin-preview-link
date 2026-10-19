@@ -2,7 +2,7 @@
     "name": "smcstylus/module-admin-preview-link",
     "description": "SMCstylus Admin Preview Link (Magento 2) – Adds a 'Preview Page' link next to the Save button on product edit and a Preview column in the Magento product grid. Fully integrated with SMCstylus MainCore.",
     "type": "magento2-module",
-    "version": "1.4.1",
+    "version": "1.4.2",
     "license": "MIT",
     "require": {
         "php": ">=8.1",
@@ -24,7 +24,7 @@
         {
             "name": "Mihai Calin Simion",
             "email": "simion.mihai.calin@gmail.com",
-            "homepage": "https://www.smcstylus.com/",
+            "homepage": "https://smcstylus.com",
             "role": "Lead Developer"
         },
         {
@@ -34,10 +34,10 @@
         }
     ],
     "support": {
-        "issues": "https://www.smcstylus.com/support",
+        "issues": "https://github.com/smcstylus/magento2-admin-preview-link/issues",
         "source": "https://github.com/smcstylus/magento2-admin-preview-link"
     },
-    "homepage": "https://www.smcstylus.com/",
+    "homepage": "https://github.com/smcstylus/magento2-admin-preview-link",
     "minimum-stability": "stable",
     "prefer-stable": true,
     "extra": {
@@ -52,7 +52,7 @@
             "urls": {
                 "repository": "https://github.com/smcstylus/magento2-admin-preview-link",
                 "docs": "https://smcstylus.com/docs/magento/modules/admin-preview-link",
-                "changelog": "https://smcstylus.com/changelog/magento/modules/admin-preview-link"
+                "changelog": "https://github.com/smcstylus/magento2-admin-preview-link/blob/main/CHANGELOG.md"
             },
             "magento": {
                 "min": "2.4.5",
