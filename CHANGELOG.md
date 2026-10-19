@@ -1,5 +1,11 @@
 # Changelog
 
+## [1.4.4] - 2026-10-19
+
+### Changed
+
+- PHP support is stated as 8.1 – 8.2, the versions Magento 2.4.6 supports; it said 8.3, which needs Magento 2.4.7 or later.
+
 ## [1.4.3] - 2026-10-19
 
 ### Changed

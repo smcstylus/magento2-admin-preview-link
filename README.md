@@ -10,7 +10,7 @@
 **Open any product on the storefront straight from the admin — in the right store view, on a page that really exists.**
 
 [![Magento](https://img.shields.io/badge/Magento-2.4.5%20–%202.4.6--p15-EE672F?logo=magento&logoColor=white)](#requirements)
-[![PHP](https://img.shields.io/badge/PHP-8.1%20–%208.3-777BB4?logo=php&logoColor=white)](#requirements)
+[![PHP](https://img.shields.io/badge/PHP-8.1%20–%208.2-777BB4?logo=php&logoColor=white)](#requirements)
 [![License: MIT](https://img.shields.io/badge/License-MIT-2ea44f)](LICENSE)
 [![Languages](https://img.shields.io/badge/i18n-en%20·%20ro%20·%20fr%20·%20de%20·%20it-0a7bbb)](#highlights)
 
@@ -111,7 +111,7 @@ Click any screenshot to view it at full size.
 ## Requirements
 
 - Magento Open Source 2.4.5 – 2.4.6-p15
-- PHP 8.1 – 8.3
+- PHP 8.1 – 8.2
 - [SMCstylus_MainCore](https://github.com/smcstylus/magento2-main-core) >= 1.7.0
 
 ## Install
