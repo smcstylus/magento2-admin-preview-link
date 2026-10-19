@@ -1,9 +1,88 @@
 # Changelog
 
-All notable changes to this module are documented here. The format follows
-[Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
+## [1.4.1] - 2026-10-19
+
+### Fixed
+
+- `composer.json` requires SMCstylus Main Core 1.7.0 or later, the version that provides the shared Help page this module uses (it asked for 1.6.0).
+
+Toate modificările importante ale modulului sunt documentate în acest fișier.
+
+Formatul urmează [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
+
+> Schiță generată din istoricul Git al modulului; intrările sunt mesaje de commit,
+> nu note de release scrise pentru utilizatori. Revizuiește înainte de publicare.
 
 ## [1.4.0] - 2026-10-17
 
-First public release, under the MIT licence. The version continues the module's private
-numbering, so an installation already running it upgrades with `setup:upgrade` as usual.
+### Added
+
+- A Not Visible Individually variant previews on its parent (configurable, grouped, bundle)
+  when the storefront shows that parent; for a configurable the address ends in
+  `#<attribute_id>=<option_id>` so the variant's options are preselected. The grid labels
+  such a link `Preview (parent)`
+- Translations: en, ro, fr, de, it (`xx.csv` and `xx_XX.csv`) for every admin text,
+  including the Help and About pages
+
+### Fixed
+
+- Links only for products the storefront shows: not in the store's website, disabled or
+  Not Visible Individually now get the reason (grey in the grid, an alert on the button)
+  instead of a `/catalog/product/view/id/<id>` link that answered 404
+- The grid column follows the grid's Store View switcher (`filters[store_id]`); it used to
+  ignore it and always preview the default store view
+- The product page button reads the store view from the edit URL path (`/store/<id>/`);
+  it used to look for a query parameter that is never there
+- All Store Views: the default store view first, then the first other view that shows the product
+
+### Changed
+
+- The preview endpoint uses the `Magento_Catalog::products` ACL resource instead of About
+- JS config injected only on the product edit page, no longer on every admin page; no
+  console logging (it printed the endpoint URL with its secret key)
+- Help and About pages describe the current behaviour
+- Removed dead code: the no-op XML check in `registration.php`, unused logger and dependencies
+- Correct tested Magento version (2.4.6-p15), magento2-* repository naming, README
+
+## [1.2.0] - 2026-09-16
+
+### Changed
+
+- Preview the store view you actually picked
+
+## [1.1.1] - 2026-09-16
+
+### Changed
+
+- Unify admin page titles
+
+## [1.1.0] - 2026-09-16
+
+### Changed
+
+- Add shared Help page
+
+## [1.0.3] - 2026-09-16
+
+### Added
+
+- About page on the shared SMCstylus layout
+
+## [1.0.2] - 2026-09-16
+
+### Changed
+
+- Point the repository link at its own GitHub repo
+
+## [1.0.1] - 2026-09-16
+
+### Changed
+
+- Relicense under MIT
+
+## [1.0.0] - 2026-09-15
+
+### Added
+
+- Initial import of SMCstylus_AdminPreviewLink
+
