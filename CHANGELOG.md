@@ -1,5 +1,11 @@
 # Changelog
 
+## [Unreleased]
+
+### Changed
+
+- Translated Romanian changelog text into English.
+
 ## [1.4.5] - 2026-10-19
 
 ### Changed
@@ -31,12 +37,12 @@
 
 - `composer.json` requires SMCstylus Main Core 1.7.0 or later, the version that provides the shared Help page this module uses (it asked for 1.6.0).
 
-Toate modificările importante ale modulului sunt documentate în acest fișier.
+All notable changes to this module are documented in this file.
 
-Formatul urmează [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
+The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
-> Schiță generată din istoricul Git al modulului; intrările sunt mesaje de commit,
-> nu note de release scrise pentru utilizatori. Revizuiește înainte de publicare.
+> Draft generated from the module Git history; entries are commit messages,
+> not user-facing release notes. Review before publication.
 
 ## [1.4.0] - 2026-10-17
 
