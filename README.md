@@ -127,10 +127,12 @@ column need no settings.
 
 ## Links
 
-- [Repository](https://github.com/smcstylus/magento2-admin-preview-link)
-- [Documentation](https://github.com/smcstylus/magento2-admin-preview-link#readme)
-- [Changelog](https://github.com/smcstylus/magento2-admin-preview-link/blob/main/CHANGELOG.md)
+- Repository: <https://github.com/smcstylus/magento2-admin-preview-link>
+- Changelog: [CHANGELOG.md](CHANGELOG.md)
+- Issues: <https://github.com/smcstylus/magento2-admin-preview-link/issues>
 
 ## License
 
-[MIT](LICENSE) © Mihai Calin Simion · [simion.mihai.calin@gmail.com](mailto:simion.mihai.calin@gmail.com) · [smcstylus.com](https://smcstylus.com) · [github.com/smcstylus](https://github.com/smcstylus)
+MIT. See [LICENSE](LICENSE).
+
+© Mihai Calin Simion · [simion.mihai.calin@gmail.com](mailto:simion.mihai.calin@gmail.com) · [smcstylus.com](https://smcstylus.com) · [github.com/smcstylus](https://github.com/smcstylus)
