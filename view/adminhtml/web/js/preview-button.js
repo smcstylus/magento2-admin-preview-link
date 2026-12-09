@@ -13,8 +13,8 @@
  *  • window.SMC_ADMIN_PREVIEW_LINK.PREVIEW_AJAX_URL (includes admin frontName + secret key)
  *  • window.SMC_ADMIN_PREVIEW_LINK.FORM_KEY
  *
- * @author    Mihai Calin Simion <simion.mihai.calin@gmail.com> | https://smcstylus.com
- * @copyright Copyright (c) 2026 Mihai Calin Simion
+ * @author    Mihai-Călin SIMION <smcstylus@gmail.com> | https://www.smcstylus.com
+ * @copyright Copyright (c) 2026 Mihai-Călin SIMION
  * @license   MIT, see the LICENSE file
  * @link      https://github.com/smcstylus/magento2-admin-preview-link
  */
