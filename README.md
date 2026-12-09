@@ -117,10 +117,23 @@ Click any screenshot to view it at full size.
 ## Install
 
 ```bash
+composer require smcstylus/module-admin-preview-link
 bin/magento module:enable SMCstylus_AdminPreviewLink
 bin/magento setup:upgrade
 bin/magento cache:flush
 ```
+
+Composer also installs SMCstylus Main Core, which the module needs.
+
+<details>
+<summary>Without Composer</summary>
+
+Copy the module to `app/code/SMCstylus/AdminPreviewLink` and [Main Core](https://github.com/smcstylus/magento2-main-core) to `app/code/SMCstylus/MainCore`, then run
+the `bin/magento` commands above, enabling `SMCstylus_MainCore` together with the module.
+
+</details>
+
+**Update:** `composer update smcstylus/module-admin-preview-link`, then `setup:upgrade` and `cache:flush`.
 
 In the admin: **SMCstylus Tools → Admin Preview Link** — Help and About. The button and the
 column need no settings.
@@ -130,6 +143,7 @@ column need no settings.
 - Repository: <https://github.com/smcstylus/magento2-admin-preview-link>
 - Changelog: [CHANGELOG.md](CHANGELOG.md)
 - Issues: <https://github.com/smcstylus/magento2-admin-preview-link/issues>
+- Packagist: <https://packagist.org/packages/smcstylus/module-admin-preview-link>
 
 ## License
 
